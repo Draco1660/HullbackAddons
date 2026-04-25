@@ -20,7 +20,7 @@ import net.minecraftforge.network.NetworkHooks;
 import net.minecraft.world.SimpleContainer;
 
 public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomInventoryScreen, MenuProvider {
-    public final SimpleContainer inventory = new SimpleContainer(27);
+    public final SimpleContainer inventory = new SimpleContainer(54);
 
     public HullbackChestEntity(EntityType<?> entityType, Level level) {
         super(entityType, level, ModItems.HULLBACK_CHEST_ITEM.get());
@@ -86,9 +86,9 @@ public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomI
     public void remove(@NotNull RemovalReason reason) {
         if (!this.level().isClientSide) {
             if (this.getVehicle() instanceof HullbackEntity hullback) {
-                int seat = hullback.getSeatByEntity(this); // ✅ ask the hullback directly
+                int seat = hullback.getSeatByEntity(this);
                 if (seat != -1) {
-                    hullback.assignSeat(seat, null); // clear by UUID
+                    hullback.assignSeat(seat, null);
                 }
             }
             if (reason.shouldDestroy()) {

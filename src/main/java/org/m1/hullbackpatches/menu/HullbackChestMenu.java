@@ -14,7 +14,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.Entity;
 
 public class HullbackChestMenu extends AbstractContainerMenu {
-    private static final int CHEST_ROWS = 3;
+
+    private static final int CHEST_ROWS = 6;
+    private static final int CHEST_SIZE = CHEST_ROWS * 9;
+
     private final Container container;
 
     public HullbackChestMenu(int containerId, Inventory playerInventory, Container container) {
@@ -23,31 +26,57 @@ public class HullbackChestMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < CHEST_ROWS; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlot(new Slot(container, col + row * 9, 8 + col * 18, 18 + row * 18));
+                this.addSlot(new Slot(
+                        container,
+                        col + row * 9,
+                        8 + col * 18,
+                        18 + row * 18
+                ));
             }
         }
-
         int playerInventoryX = 8;
-        int playerInventoryY = 84;
-
+        // move player inventory downward for larger chest GUI
+        int playerInventoryY = 84 + (CHEST_ROWS - 3) * 18;
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, playerInventoryX + col * 18, playerInventoryY + row * 18));
+                this.addSlot(new Slot(
+                        playerInventory,
+                        col + row * 9 + 9,
+                        playerInventoryX + col * 18,
+                        playerInventoryY + row * 18
+                ));
             }
         }
-
         for (int col = 0; col < 9; ++col) {
-            this.addSlot(new Slot(playerInventory, col, playerInventoryX + col * 18, playerInventoryY + 58));
+            this.addSlot(new Slot(
+                    playerInventory,
+                    col,
+                    playerInventoryX + col * 18,
+                    playerInventoryY + 58
+            ));
         }
     }
 
-    public static HullbackChestMenu fromNetwork(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
+    public static HullbackChestMenu fromNetwork(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buf
+    ) {
         int entityId = buf.readInt();
         Entity entity = playerInventory.player.level().getEntity(entityId);
+
         if (entity instanceof HullbackChestEntity chestEntity) {
-            return new HullbackChestMenu(containerId, playerInventory, chestEntity.inventory);
+            return new HullbackChestMenu(
+                    containerId,
+                    playerInventory,
+                    chestEntity.inventory
+            );
         }
-        return new HullbackChestMenu(containerId, playerInventory, new SimpleContainer(27));
+        return new HullbackChestMenu(
+                containerId,
+                playerInventory,
+                new SimpleContainer(CHEST_SIZE)
+        );
     }
 
     @Override
@@ -64,15 +93,16 @@ public class HullbackChestMenu extends AbstractContainerMenu {
             ItemStack stackInSlot = slot.getItem();
             moved = stackInSlot.copy();
 
-            int chestSize = 27;
-            int totalSize = chestSize + 36;
+            int totalSize = CHEST_SIZE + 36;
 
-            if (index < chestSize) {
-                if (!this.moveItemStackTo(stackInSlot, chestSize, totalSize, true)) {
+            if (index < CHEST_SIZE) {
+                if (!this.moveItemStackTo(stackInSlot, CHEST_SIZE, totalSize, true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(stackInSlot, 0, chestSize, false)) {
-                return ItemStack.EMPTY;
+            } else {
+                if (!this.moveItemStackTo(stackInSlot, 0, CHEST_SIZE, false)) {
+                    return ItemStack.EMPTY;
+                }
             }
 
             if (stackInSlot.isEmpty()) {

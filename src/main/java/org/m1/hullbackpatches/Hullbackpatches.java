@@ -33,6 +33,7 @@ public class Hullbackpatches {
         ModMenus.MENUS.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::addToExistingTabs);
 
         MinecraftForge.EVENT_BUS.register(this);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -47,12 +48,12 @@ public class Hullbackpatches {
         LOGGER.info("HullbackPatches server starting");
     }
 
-    @SubscribeEvent
     public void addToExistingTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == com.fruityspikes.whaleborne.server.registries.WBCreativeTabsRegistry.WHALEBORNE.get()) {
             event.accept(ModItems.HULLBACK_CHEST_ITEM.get());
         }
     }
+    
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
         @SubscribeEvent

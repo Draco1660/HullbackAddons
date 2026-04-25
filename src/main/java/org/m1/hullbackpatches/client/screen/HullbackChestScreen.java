@@ -14,7 +14,7 @@ public class HullbackChestScreen extends AbstractContainerScreen<HullbackChestMe
     public HullbackChestScreen(HullbackChestMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 114 + 3 * 18;
+        this.imageHeight = 114 + 6 * 18;
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
@@ -23,7 +23,7 @@ public class HullbackChestScreen extends AbstractContainerScreen<HullbackChestMe
         int x = this.leftPos;
         int y = this.topPos;
 
-        graphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, 3 * 18 + 17);
-        graphics.blit(TEXTURE, x, y + 3 * 18 + 17, 0, 126, this.imageWidth, 96);
+        graphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, 6 * 18 + 17);
+        graphics.blit(TEXTURE, x, y + 6 * 18 + 17, 0, 126, this.imageWidth, 96);
     }
 }

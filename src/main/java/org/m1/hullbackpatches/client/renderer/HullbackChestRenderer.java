@@ -5,6 +5,8 @@ import com.fruityspikes.whaleborne.server.entities.WhaleWidgetEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -12,52 +14,46 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
-import org.m1.hullbackpatches.Hullbackpatches;
 
 public class HullbackChestRenderer extends WhaleWidgetRenderer<WhaleWidgetEntity> {
+    public static final ResourceLocation TEXTURE =
+            new ResourceLocation("minecraft", "textures/entity/chest/normal.png");
 
-    public static final ResourceLocation TEXTURE = new ResourceLocation(
-            Hullbackpatches.MODID, "textures/entity/hullback_chest.png"
-    );
+    private final ModelPart lid;
+    private final ModelPart body;
+    private final ModelPart lock;
 
     public HullbackChestRenderer(EntityRendererProvider.Context context) {
         super(context);
+        ModelPart root = context.bakeLayer(ModelLayers.CHEST);
+        this.lid  = root.getChild("lid");
+        this.body = root.getChild("bottom");
+        this.lock = root.getChild("lock");
     }
 
-    @Override
+    @Override // she push on my pose till i render
     public void render(WhaleWidgetEntity entity, float entityYaw, float partialTick,
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        // Skip super.render() entirely to avoid the SailEntity cast
         poseStack.pushPose();
 
-        float f = (float) entity.getHurtTime() - partialTick;
-        float f1 = entity.getDamage() - partialTick;
-        if (f1 < 0.0F) f1 = 0.0F;
-        if (f > 0.0F) {
-            poseStack.mulPose(Axis.XP.rotationDegrees(
-                    Mth.sin(f) * f * f1 / 10.0F * (float) entity.getHurtDir()
-            ));
-        }
-
-        poseStack.translate(0.0F, 1.5F, 0.0F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
+        poseStack.translate(0.0D, 0.5D, 0.0D);
         poseStack.mulPose(Axis.YP.rotationDegrees(
-                Mth.rotLerp(partialTick, entity.prevWidgetYRot, entity.getYRot())
-        ));
-        poseStack.mulPose(Axis.XN.rotationDegrees(
-                Mth.rotLerp(partialTick, entity.prevWidgetXRot, entity.getXRot())
+                360.0F - Mth.rotLerp(partialTick, entity.prevWidgetYRot, entity.getYRot())
         ));
 
-        // No setupAnim call — no SailEntity cast
+        poseStack.scale(1.0F, 1.0F, 1.0F);
+        poseStack.translate(-0.5D, -0.5D, -0.5D);
+
         VertexConsumer vertexConsumer = buffer.getBuffer(
-                RenderType.entityCutoutNoCull(getTextureLocation(entity))
+                RenderType.entityCutout(TEXTURE)
         );
-        getModel().renderToBuffer(poseStack, vertexConsumer, packedLight,
-                OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
 
+        lid.xRot = 0.0F;
+        lid.render(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
+        lock.render(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
+        body.render(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
-
     @Override
     @NotNull
     public ResourceLocation getTextureLocation(WhaleWidgetEntity entity) {
