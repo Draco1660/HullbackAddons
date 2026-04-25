@@ -1,4 +1,4 @@
-# Hullback Patches
+# Hullback Addons
 
 A Forge addon mod for **Minecraft 1.20.1** that extends compatibility and quality-of-life features for the **Whaleborne** mod's Hullback entity.
 
