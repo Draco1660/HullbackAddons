@@ -21,10 +21,8 @@ Improves Hullback mobility and handling, especially while tamed.
 - Increased forward swim speed
 - Improved turning responsiveness
 - Better reverse/backward movement handling
-- Reduced sluggish rotation during navigation
-- Improved manual fallback movement when pathfinding fails
 
-This makes Hullbacks feel significantly better to pilot without breaking their intended scale and weight.
+I felt that Hullbacks were a huge pain to pilot, so these changes are intended to better reflect a useful and rewarding mob whilst preserving their scale and humongousness.
 
 ---
 
