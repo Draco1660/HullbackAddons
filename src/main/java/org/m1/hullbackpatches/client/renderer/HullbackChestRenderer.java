@@ -35,6 +35,7 @@ public class HullbackChestRenderer extends WhaleWidgetRenderer<WhaleWidgetEntity
     public void render(WhaleWidgetEntity entity, float entityYaw, float partialTick,
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
+        poseStack.translate(0.0D, 0.0D, 0.0625D);
 
         poseStack.translate(0.0D, 0.5D, 0.0D);
         poseStack.mulPose(Axis.YP.rotationDegrees(

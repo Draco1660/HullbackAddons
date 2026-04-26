@@ -17,7 +17,18 @@ public class HullbackChestScreen extends AbstractContainerScreen<HullbackChestMe
         this.imageHeight = 114 + 6 * 18;
         this.inventoryLabelY = this.imageHeight - 94;
     }
+    @Override
+    protected void init() {
+        super.init();
 
+        if (this.minecraft != null && this.minecraft.player != null) {
+            this.minecraft.player.playSound(
+                    net.minecraft.sounds.SoundEvents.CHEST_OPEN,
+                    1.0F,
+                    0.7F
+            );
+        }
+    }
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos;
