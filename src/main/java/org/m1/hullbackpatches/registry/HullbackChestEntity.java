@@ -1,9 +1,9 @@
 package org.m1.hullbackpatches.registry;
 
 import com.fruityspikes.whaleborne.server.entities.HullbackEntity;
+import com.fruityspikes.whaleborne.server.entities.WhaleWidgetEntity;
 import org.jetbrains.annotations.NotNull;
 import org.m1.hullbackpatches.menu.HullbackChestMenu;
-import com.fruityspikes.whaleborne.server.entities.WhaleWidgetEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
@@ -14,10 +14,8 @@ import net.minecraft.world.entity.HasCustomInventoryScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.level.Level;
 
 public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomInventoryScreen, MenuProvider {
     public final SimpleContainer inventory = new SimpleContainer(54);
@@ -37,7 +35,7 @@ public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomI
     @Override
     public void openCustomInventoryScreen(@NotNull Player player) {
         if (!this.level().isClientSide && player instanceof ServerPlayer serverPlayer) {
-            NetworkHooks.openScreen(serverPlayer, this, buf -> buf.writeInt(this.getId()));
+            serverPlayer.openMenu(this, buf -> buf.writeInt(this.getId()));
         }
     }
 
@@ -61,7 +59,7 @@ public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomI
             if (!stack.isEmpty()) {
                 CompoundTag itemTag = new CompoundTag();
                 itemTag.putByte("Slot", (byte) i);
-                stack.save(itemTag);
+                stack.save(this.level().registryAccess(), itemTag);
                 items.add(itemTag);
             }
         }
@@ -77,7 +75,8 @@ public class HullbackChestEntity extends WhaleWidgetEntity implements HasCustomI
             CompoundTag itemTag = items.getCompound(i);
             int slot = itemTag.getByte("Slot") & 255;
             if (slot < this.inventory.getContainerSize()) {
-                this.inventory.setItem(slot, ItemStack.of(itemTag));
+                ItemStack.parse(this.level().registryAccess(), itemTag)
+                        .ifPresent(stack -> this.inventory.setItem(slot, stack));
             }
         }
     }

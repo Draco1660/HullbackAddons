@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 public class HullbackChestScreen extends AbstractContainerScreen<HullbackChestMenu> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/gui/container/generic_54.png");
+            ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
 
     public HullbackChestScreen(HullbackChestMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);

@@ -2,15 +2,15 @@ package org.m1.hullbackpatches.registry;
 
 import org.m1.hullbackpatches.Hullbackpatches;
 import org.m1.hullbackpatches.item.HullbackChestItem;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, Hullbackpatches.MODID);
+            DeferredRegister.create(Registries.ITEM, Hullbackpatches.MODID);
 
-    public static final RegistryObject<Item> HULLBACK_CHEST_ITEM =
+    public static final DeferredHolder<Item, Item> HULLBACK_CHEST_ITEM =
             ITEMS.register("hullback_chest", () -> new HullbackChestItem(new Item.Properties().stacksTo(1)));
 }
