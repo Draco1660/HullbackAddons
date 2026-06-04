@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class HullbackChestRenderer extends WhaleWidgetRenderer<WhaleWidgetEntity> {
     public static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/entity/chest/normal.png");
+            ResourceLocation.withDefaultNamespace("textures/entity/chest/normal.png");
 
     private final ModelPart lid;
     private final ModelPart body;
@@ -43,7 +43,7 @@ public class HullbackChestRenderer extends WhaleWidgetRenderer<WhaleWidgetEntity
         ));
 
         poseStack.scale(1.0F, 1.0F, 1.0F);
-        poseStack.translate(-0.5D, -0.5D, -0.5D);
+        poseStack.translate(-0.4375D , -0.45D, -0.55D);
 
         VertexConsumer vertexConsumer = buffer.getBuffer(
                 RenderType.entityCutout(TEXTURE)
